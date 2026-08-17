@@ -1,0 +1,42 @@
+[
+  {
+    "question": "How many resources does a settlement produce when its number is rolled?",
+    "expected_answer": "One resource per adjacent hex matching the rolled number."
+  },
+  {
+    "question": "What happens when a 7 is rolled?",
+    "expected_answer": "No resources are produced. Players with more than 7 cards discard half (rounded down). The roller moves the robber and may steal one card from a player adjacent to the robber's new hex."
+  },
+  {
+    "question": "Can you build a settlement adjacent to another settlement?",
+    "expected_answer": "No — the distance rule requires at least one empty intersection between any two settlements/cities."
+  },
+  {
+    "question": "Do you need a road to build a settlement?",
+    "expected_answer": "Yes, after the initial setup phase, new settlements must be connected to your existing road network."
+  },
+  {
+    "question": "Can you trade with the bank at any time during your turn?",
+    "expected_answer": "Yes, during your turn's trade/build phase, at a 4:1 ratio (or better with ports)."
+  },
+  {
+    "question": "What does the Longest Road card require, and what happens if it's tied?",
+    "expected_answer": "Minimum 5 continuous road segments; check specific tie-breaking rule in rulebook."
+  },
+  {
+    "question": "Can you play a development card the same turn you bought it?",
+    "expected_answer": "No, except Victory Point cards, which can be played immediately but shouldn't be revealed until they help you win."
+  },
+  {
+    "question": "What happens if the robber is on a hex and you roll that hex's number?",
+    "expected_answer": "No production occurs from a hex currently occupied by the robber."
+  },
+  {
+    "question": "Can two players trade resources they don't currently have (i.e. promise future resources)?",
+    "expected_answer": "No, trades must be for resources currently in hand."
+  },
+  {
+    "question": "How many settlements/cities can a single player build in total?",
+    "expected_answer": "5 settlements and 4 cities per the standard piece limit (check rulebook for exact numbers)."
+  }
+]

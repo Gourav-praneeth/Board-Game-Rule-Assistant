@@ -25,6 +25,7 @@ def respond(question, history):
 
 demo = gr.ChatInterface(
     fn=respond,
+    type="messages",
     title="Catan Rules Assistant",
     description=(
         "Ask any Catan rules question. Answers are grounded in the official "

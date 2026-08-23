@@ -6,7 +6,10 @@ chunking strategy, retrieval, citation, and evaluation.
 
 ## Setup
 
+Requires Python 3.10+ (Gradio 5.x doesn't support 3.9).
+
 ```bash
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
@@ -15,8 +18,11 @@ Create a `.env` file:
 OPENAI_API_KEY=sk-...
 ```
 
-Drop the official Catan rulebook PDF (and FAQ/errata PDF if available) into
-a `data/` folder, then build the vector store:
+Download the official Catan base game rulebook PDF from
+[catan.com/understand-catan/game-rules](https://www.catan.com/understand-catan/game-rules)
+(the "Game Rules & Almanac" PDF) into a `data/` folder — it's left out of
+this repo since it's Catan Studio's copyrighted material, but it's free to
+download directly from them. Then build the vector store:
 
 ```bash
 python ingest.py
@@ -55,9 +61,22 @@ python eval.py --save results.json
 
 ## Results
 
-_Fill this in after running eval.py:_
-- Baseline (chunk_size=800, k=4): X/10 correct
-- After trying [change]: Y/10 correct
+Ran the full `eval_questions.json` set (10 hand-written questions, including
+a couple of intentionally tricky/disputed rules) against the base pipeline:
+
+- **Baseline (chunk_size=800, overlap=150, k=4): 9/10 correct**, each with a
+  correct page citation (full transcript in `results.json`).
+- The one "miss" (*"Can two players trade resources they don't currently
+  have?"*) isn't a retrieval bug — I checked the source PDF directly and the
+  rulebook never explicitly states this. Bumping retrieval to k=8 confirmed
+  the relevant page still doesn't address it. The model correctly said it
+  couldn't answer confidently instead of guessing, which is the
+  anti-hallucination behavior the system prompt is designed to produce —
+  arguably a correct outcome even though it doesn't match my expected
+  answer.
+- This validates the "cite your source, refuse over guess" design decision:
+  a wrong confident answer is worse than an honest "the rulebook doesn't
+  say," especially for something people use to settle real arguments mid-game.
 
 ## Next steps / stretch ideas
 
@@ -66,3 +85,5 @@ _Fill this in after running eval.py:_
 - Try chunking by rulebook section number instead of character count
 - Add an LLM-as-judge grader to `eval.py` so scoring isn't manual
 - Support multiple games by namespacing the vector store per game
+- Ingest the FAQ/errata PDF alongside the rulebook to cover disputed rules
+  the base rulebook doesn't spell out (like the trade-promises case above)

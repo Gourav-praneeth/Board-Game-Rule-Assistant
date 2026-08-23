@@ -1,0 +1,232 @@
+[
+  {
+    "question": "How many resources does a settlement produce when its number is rolled?",
+    "expected": "One resource per adjacent hex matching the rolled number.",
+    "actual": "A settlement produces 1 resource card when its number is rolled (Source: rulebook, page 9).",
+    "sources": [
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 9
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 9
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 4
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 15
+      }
+    ]
+  },
+  {
+    "question": "What happens when a 7 is rolled?",
+    "expected": "No resources are produced. Players with more than 7 cards discard half (rounded down). The roller moves the robber and may steal one card from a player adjacent to the robber's new hex.",
+    "actual": "When a \"7\" is rolled, the following occurs:\n\n1. No player receives any resources.\n2. Each player with more than 7 resource cards must discard half of their cards (rounded down) and return them to the supply.\n3. The player who rolled the \"7\" must move the robber to any other terrain hex or to the desert hex.\n4. After moving the robber, that player steals 1 random resource card from an opponent who has a settlement or city adjacent to the new location of the robber.\n\n(Source: rulebook, page 10; page 4)",
+    "sources": [
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 10
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 10
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 4
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 9
+      }
+    ]
+  },
+  {
+    "question": "Can you build a settlement adjacent to another settlement?",
+    "expected": "No \u2014 the distance rule requires at least one empty intersection between any two settlements/cities.",
+    "actual": "No, you cannot build a settlement adjacent to another settlement. According to the \"Distance Rule,\" you may only build a settlement at an intersection if all 3 of the adjacent intersections are vacant (i.e., none are occupied by any settlements or cities\u2014even yours) (Source: rulebook, page 4).",
+    "sources": [
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 11
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 11
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 4
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "question": "Do you need a road to build a settlement?",
+    "expected": "Yes, after the initial setup phase, new settlements must be connected to your existing road network.",
+    "actual": "Yes, you need to connect your settlement to at least one of your own roads when building a settlement. \"Each of your settlements must connect to at least 1 of your own roads.\" (Source: rulebook, page 4)",
+    "sources": [
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 4
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 3
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 11
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 12
+      }
+    ]
+  },
+  {
+    "question": "Can you trade with the bank at any time during your turn?",
+    "expected": "Yes, during your turn's trade/build phase, at a 4:1 ratio (or better with ports).",
+    "actual": "Yes, you can trade with the bank at any time during your turn. You can always trade at a 4:1 ratio or, if you have a settlement or city on a harbor, at a more favorable ratio (3:1 or 2:1) (Source: rulebook, page 3).",
+    "sources": [
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 13
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 3
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 3
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "question": "What does the Longest Road card require, and what happens if it's tied?",
+    "expected": "Minimum 5 continuous road segments; check specific tie-breaking rule in rulebook.",
+    "actual": "The Longest Road card requires a player to build a continuous road of at least 5 individual road pieces (Source: excerpt 3). If two or more players tie for the longest road, the Longest Road card is set aside. It also gets set aside if no one has a road of at least 5 segments (Source: excerpt 4).",
+    "sources": [
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 3
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 8
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 8
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 8
+      }
+    ]
+  },
+  {
+    "question": "Can you play a development card the same turn you bought it?",
+    "expected": "No, except Victory Point cards, which can be played immediately but shouldn't be revealed until they help you win.",
+    "actual": "No, you cannot play a development card that you bought during the same turn, except for a victory point card. This is stated in the rules: \"You may not, however, play a card that you bought during the same turn\" (Source: rulebook, page 4).",
+    "sources": [
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 4
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 4
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 6
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "question": "What happens if the robber is on a hex and you roll that hex's number?",
+    "expected": "No production occurs from a hex currently occupied by the robber.",
+    "actual": "If the robber is on a hex and you roll that hex's number, you do not receive any resources from that hex because the robber blocks its production. You must first move the robber to another hex before you can collect resources from the hex you rolled. (Source: rulebook, page 10)",
+    "sources": [
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 10
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 10
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 10
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 15
+      }
+    ]
+  },
+  {
+    "question": "Can two players trade resources they don't currently have (i.e. promise future resources)?",
+    "expected": "No, trades must be for resources currently in hand.",
+    "actual": "The provided excerpts do not contain information regarding whether players can trade resources they do not currently have or promise future resources. Therefore, I cannot answer this question confidently.",
+    "sources": [
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 3
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 6
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 3
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 8
+      }
+    ]
+  },
+  {
+    "question": "How many settlements/cities can a single player build in total?",
+    "expected": "5 settlements and 4 cities per the standard piece limit (check rulebook for exact numbers).",
+    "actual": "A single player can build a total of 5 settlements and 4 cities. However, since a city is built by upgrading a settlement, the maximum number of settlements that can be on the board at any one time is 5, and the maximum number of cities is 4. Therefore, a player can have a combination of settlements and cities, but they cannot exceed 5 settlements and 4 cities in total (5 settlements + 4 cities = 9 total building pieces). \n\n(Source: rulebook, page 4 and page 5)",
+    "sources": [
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 4
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 5
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 11
+      },
+      {
+        "source": "data/catan_base_rules_2020.pdf",
+        "page": 5
+      }
+    ]
+  }
+]

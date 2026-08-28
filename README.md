@@ -49,7 +49,6 @@ python eval.py --save results.json
 
 Automated tests (no OpenAI calls):
 ```bash
-pip install -r requirements-dev.txt
 pytest
 ```
 

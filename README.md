@@ -1,12 +1,14 @@
 # Catan Rules Assistant (RAG)
 
+[![Tests](https://github.com/Gourav-praneeth/Board-Game-Rule-Assistant/actions/workflows/tests.yml/badge.svg)](https://github.com/Gourav-praneeth/Board-Game-Rule-Assistant/actions/workflows/tests.yml)
+
 A retrieval-augmented question-answering bot grounded in the official Catan
 rulebook (and FAQ/errata), built to practice production RAG patterns:
 chunking strategy, retrieval, citation, and evaluation.
 
 ## Setup
 
-Requires Python 3.10+ (Gradio 5.x doesn't support 3.9).
+Requires Python 3.10+.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
@@ -37,13 +39,35 @@ python query.py
 
 Web UI:
 ```bash
-python app.py
+streamlit run app.py
 ```
 
 Evaluation:
 ```bash
 python eval.py --save results.json
 ```
+
+Automated tests (no OpenAI calls):
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+## Deployment
+
+This repository is configured for
+[Streamlit Community Cloud](https://share.streamlit.io/):
+
+1. Connect the GitHub repository and select `app.py` as the entry point.
+2. Open **Advanced settings → Secrets** and add:
+   ```toml
+   OPENAI_API_KEY = "your-key"
+   ```
+3. Deploy the app.
+
+The rulebook PDF and generated Chroma index remain excluded from Git. When an
+index is absent, the app downloads the official public rulebook directly from
+catan.com and builds it during startup.
 
 ## Design decisions
 

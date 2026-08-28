@@ -21,6 +21,7 @@ Design notes (things you should be ready to explain / tweak):
 
 import os
 from pathlib import Path
+from urllib.request import Request, urlopen
 
 from dotenv import load_dotenv
 from langchain_community.document_loaders import PyPDFLoader
@@ -28,10 +29,16 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_openai import OpenAIEmbeddings
 from langchain_chroma import Chroma
 
-load_dotenv()
+BASE_DIR = Path(__file__).resolve().parent
+load_dotenv(BASE_DIR / ".env")
 
-DATA_DIR = Path("data")            # put your PDFs here
-PERSIST_DIR = Path("chroma_db")    # vector store gets written here
+DATA_DIR = BASE_DIR / "data"            # put your PDFs here
+PERSIST_DIR = BASE_DIR / "chroma_db"    # vector store gets written here
+RULEBOOK_PATH = DATA_DIR / "catan_base_rules_2020.pdf"
+RULEBOOK_URL = (
+    "https://www.catan.com/sites/default/files/2021-06/"
+    "catan_base_rules_2020_200707.pdf"
+)
 
 # Order matters: try to split on bigger structural breaks first.
 SEPARATORS = [
@@ -62,6 +69,16 @@ def load_pdfs(data_dir: Path):
     return docs
 
 
+def download_rulebook(destination: Path = RULEBOOK_PATH, url: str = RULEBOOK_URL):
+    """Download Catan's publicly available official rulebook for deployment."""
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    request = Request(url, headers={"User-Agent": "CatanRulesAssistant/1.0"})
+    with urlopen(request, timeout=60) as response, open(destination, "wb") as output:
+        output.write(response.read())
+    print(f"Downloaded official rulebook to {destination}")
+    return destination
+
+
 def chunk_documents(docs, chunk_size=800, chunk_overlap=150):
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=chunk_size,
@@ -75,6 +92,7 @@ def chunk_documents(docs, chunk_size=800, chunk_overlap=150):
 
 
 def build_vector_store(chunks, persist_dir: Path):
+    persist_dir.mkdir(parents=True, exist_ok=True)
     embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
     vector_store = Chroma.from_documents(
         documents=chunks,
@@ -85,14 +103,24 @@ def build_vector_store(chunks, persist_dir: Path):
     return vector_store
 
 
-def main():
+def prepare_vector_store():
+    """Create deployment assets when they are absent (for example on a Space)."""
+    if (PERSIST_DIR / "chroma.sqlite3").exists():
+        return PERSIST_DIR
     if not os.environ.get("OPENAI_API_KEY"):
         raise EnvironmentError(
-            "Set OPENAI_API_KEY in your environment or a .env file first."
+            "Set OPENAI_API_KEY before building the vector store."
         )
+    if not RULEBOOK_PATH.exists():
+        download_rulebook()
     docs = load_pdfs(DATA_DIR)
     chunks = chunk_documents(docs)
     build_vector_store(chunks, PERSIST_DIR)
+    return PERSIST_DIR
+
+
+def main():
+    prepare_vector_store()
     print("Done. You can now run query.py or app.py")
 
 

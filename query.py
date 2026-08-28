@@ -16,9 +16,10 @@ from dotenv import load_dotenv
 from langchain_openai import OpenAIEmbeddings, ChatOpenAI
 from langchain_chroma import Chroma
 
-load_dotenv()
+BASE_DIR = Path(__file__).resolve().parent
+load_dotenv(BASE_DIR / ".env")
 
-PERSIST_DIR = Path("chroma_db")
+PERSIST_DIR = BASE_DIR / "chroma_db"
 TOP_K = 4  # how many chunks to retrieve per question
 
 SYSTEM_PROMPT = """You are a Catan rules assistant. Answer the user's \
